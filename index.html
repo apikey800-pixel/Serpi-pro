@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enterprise Intelligence Search Hub</title>
+
+<style>
+:root {
+    --bg-main: #0b1329;
+    --bg-card: #1c2541;
+    --bg-input: #111a36;
+    --accent-blue: #00b4d8;
+    --accent-hover: #90e0ef;
+    --text-primary: #f8fafc;
+    --text-muted: #abc4ff;
+    --border-color: #2e3d65;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body{
+    background: var(--bg-main);
+    color: var(--text-primary);
+    min-height:100vh;
+    padding: 30px 20px;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:25px;
+    font-size:32px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, #ffffff 0%, var(--text-muted) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.top-box{
+    background: var(--bg-card);
+    padding:25px;
+    border-radius:16px;
+    margin-bottom:25px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.service{
+    background: rgba(46, 61, 101, 0.5);
+    padding:12px;
+    border-radius:10px;
+    text-align:center;
+    font-size:13px;
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+}
+
+select, input, button{
+    width:100%;
+    padding:14px 16px;
+    border: 1px solid var(--border-color);
+    border-radius:10px;
+    font-size:15px;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+select, input{
+    background: var(--bg-input);
+    color: var(--text-primary);
+}
+
+input:focus, select:focus {
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 8px rgba(0, 180, 216, 0.3);
+}
+
+button{
+    background: var(--accent-blue);
+    color: #0b1329;
+    cursor:pointer;
+    font-weight:bold;
+    border: none;
+    margin-top: 5px;
+}
+
+button:hover{
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+}
+
+#results{
+    margin-top:20px;
+}
+
+.card{
+    background: var(--bg-card);
+    padding:22px;
+    border-radius:14px;
+    margin-bottom:15px;
+    border: 1px solid var(--border-color);
+    border-left: 5px solid var(--accent-blue);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.card h2 {
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.card img{
+    max-width:300px;
+    width: 100%;
+    border-radius:8px;
+    margin: 12px 0;
+    display: block;
+}
+
+.card a{
+    color: var(--accent-blue);
+    text-decoration:none;
+    font-size: 14px;
+    word-break:break-all;
+}
+
+.card a:hover {
+    text-decoration: underline;
+}
+
+.card p {
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* SEARCH PROOF STATUS SPINNER */
+.loading-wrapper {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(0, 180, 216, 0.1);
+    border: 1px dashed var(--accent-blue);
+    border-radius: 10px;
+}
+
+.spinner {
+    width: 24px;
+    height: 24px;
+    border: 3px solid rgba(0, 180, 216, 0.2);
+    border-left-color: var(--accent-blue);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+.loading-text {
+    font-size: 15px;
+    color: var(--accent-blue);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>Enterprise Intelligence Search Hub</h1>
+
+<div class="top-box">
+
+<div class="grid">
+    <div class="service">🔎 Google Search</div>
+    <div class="service">🖼️ Google Images</div>
+    <div class="service">📰 Google News</div>
+    <div class="service">📍 Google Maps</div>
+    <div class="service">🛒 Google Shopping</div>
+    <div class="service">▶️ YouTube Search</div>
+</div>
+
+<select id="service">
+    <option value="google">🔎 Google Search</option>
+    <option value="google_images">🖼️ Google Images</option>
+    <option value="google_news">📰 Google News</option>
+    <option value="google_maps">📍 Google Maps</option>
+    <option value="google_shopping">🛒 Google Shopping</option>
+    <option value="youtube">▶️ YouTube Search</option>
+    <option value="facebook">📘 Facebook Profiles</option>
+    <option value="instagram">📸 Instagram Profiles</option>
+    <option value="x">❌ X Profiles</option>
+</select>
+
+<input type="text" id="query" placeholder="Enter search parameters...">
+<button onclick="searchNow()">Execute Local Frame Search</button>
+
+<div class="loading-wrapper" id="loadingArea">
+    <div class="spinner"></div>
+    <div class="loading-text" id="loadingMessage">INITIALIZING API REQUEST...</div>
+</div>
+
+</div>
+
+<div id="results"></div>
+</div>
+
+<script>
+// =================================
+// SERPAPI PRO KEYS
+// =================================
+const API_KEYS = [
+    "58b47e623fb3c3279ecede0827e1cbec2ddcf25c62d6a07307424a5442393109",
+    "15bf77815934d284ac4f0f2980851cc0e3ad69182832cbc3688af9badb4053d9"
+];
+
+function getRandomKey(){
+    return API_KEYS[Math.floor(Math.random() * API_KEYS.length)];
+}
+
+async function searchNow(){
+    const query = document.getElementById("query").value.trim();
+    const service = document.getElementById("service").value;
+    const resultsDiv = document.getElementById("results");
+    const loadingArea = document.getElementById("loadingArea");
+    const loadingMessage = document.getElementById("loadingMessage");
+
+    resultsDiv.innerHTML = "";
+
+    if(query === ""){
+        alert("Enter search parameters");
+        return;
+    }
+
+    // VISUAL PROOF MECHANISM: Shows loading spinner instantly
+    loadingArea.style.display = "flex";
+    loadingMessage.innerText = "PINGING SERPAPI SERVER PIPELINE...";
+
+    let engine = "google";
+    let finalQuery = query;
+    const activeKey = getRandomKey();
+
+    if(service === "facebook"){ finalQuery = `${query} site:facebook.com`; }
+    if(service === "instagram"){ finalQuery = `${query} site:instagram.com`; }
+    if(service === "x"){ finalQuery = `${query} site:x.com`; }
+    if(service === "google_images"){ engine = "google_images"; }
+    if(service === "google_news"){ engine = "google_news"; }
+    if(service === "google_maps"){ engine = "google_maps"; }
+    if(service === "google_shopping"){ engine = "google_shopping"; }
+    if(service === "youtube"){ engine = "youtube"; }
+
+    try{
+        loadingMessage.innerText = `FETCHING DATA STRUCTURE (ENGINE: ${engine.toUpperCase()})...`;
+
+        const serpApiUrl = `https://serpapi.com/search.json?engine=${engine}&q=${encodeURIComponent(finalQuery)}&api_key=${activeKey}`;
+        
+        // Upgraded to a faster, high-capacity edge CORS proxy
+        const safeProxyUrl = `https://corsproxy.io/?${encodeURIComponent(serpApiUrl)}`;
+
+        const response = await fetch(safeProxyUrl);
+        if(!response.ok) throw new Error(`HTTP network error! Status code: ${response.status}`);
+
+        const data = await response.json();
+
+        if(data.error){ throw new Error(data.error); }
+
+        // Hide proof box when data completes
+        loadingArea.style.display = "none";
+
+        // Rendering Image Nodes
+        if(data.images_results){
+            data.images_results.forEach(item => {
+                const card = document.createElement("div");
+                card.className = "card";
+                card.innerHTML = `
+                    <h2>${item.title || "Image Node"}</h2>
+                    <img src="${item.original}" alt="image" onerror="this.style.display='none';">
+                    <br><a href="${item.link}" target="_blank">Explore Target Source</a>
+                `;
+                resultsDiv.appendChild(card);
+            });
+            return;
+        }
+
+        // Rendering Shopping Nodes
+        if(data.shopping_results){
+            data.shopping_results.forEach(item => {
+                const card = document.createElement("div");
+                card.className = "card";
+                card.innerHTML = `
+                    <h2>${item.title || "Product Node"}</h2>
+                    <p><strong>Value Matrix:</strong> ${item.price || "N/A"}</p>
+                    <img src="${item.thumbnail}" alt="product">
+                    <br><a href="${item.link}" target="_blank">Review Asset</a>
+                `;
+                resultsDiv.appendChild(card);
+            });
+            return;
+        }
+
+        // Rendering Local/Map Nodes
+        if(data.local_results){
+            data.local_results.forEach(item => {
+                const card = document.createElement("div");
+                card.className = "card";
+                card.innerHTML = `
+                    <h2>📍 ${item.title || "Geospatial Location"}</h2>
+                    <p>${item.address || "No Address Index"}</p>
+                    <p style="margin-top:5px; color:var(--accent-blue)">Rating Matrix: ${item.rating || "N/A"}</p>
+                `;
+                resultsDiv.appendChild(card);
+            });
+            return;
+        }
+
+        // Rendering Text/Web Nodes
+        const textResults = data.organic_results || data.news_results || data.video_results;
+        if(textResults && textResults.length > 0){
+            textResults.forEach(item => {
+                const card = document.createElement("div");
+                card.className = "card";
+                card.innerHTML = `
+                    <h2>${item.title || "Indexed Entry"}</h2>
+                    <p>${item.snippet || item.description || "No description payload available."}</p>
+                    <br><a href="${item.link}" target="_blank">${item.link}</a>
+                `;
+                resultsDiv.appendChild(card);
+            });
+            return;
+        }
+
+        resultsDiv.innerHTML = `<div class="card">Search processed successfully, but no matching database keys were found.</div>`;
+
+    }catch(error){
+        console.error(error);
+        loadingArea.style.display = "none"; // Hide spinner to print clear error matrix
+        resultsDiv.innerHTML = `
+        <div class="card" style="border-left-color: #ff4d4d;">
+            <h2 style="color:#ff4d4d;">⚠️ Secure Feed Connection Error</h2>
+            <p style="margin-top:10px; color:#fca5a5;"><strong>Details:</strong> ${error.message}</p>
+            <p style="font-size:13px; margin-top:12px; color:var(--text-muted)">
+                If it shows "HTTP network error! Status code: 429", your Pro API account has run out of credits. If it says "Failed to fetch", open your browser console (F12) to inspect the specific block details.
+            </p>
+        </div>`;
+    }
+}
+</script>
+</body>
+</html>
